@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-export type MathCanvasTheme = 'wine' | 'obmep' | 'matematica' | 'ciencias';
+export type MathCanvasTheme = 'wine' | 'obmep' | 'matematica' | 'ciencias' | 'produtividade';
 
 interface MathCanvasBackgroundProps {
   theme?: MathCanvasTheme;
@@ -235,10 +235,23 @@ export function MathCanvasBackground({
       '1 AU'
     ];
 
+    const formulasProdutividade = [
+      'FOCO',
+      '1%',
+      '25m',
+      'META',
+      'DISCIPLINA',
+      'RESULTADO',
+      '✦',
+      '↗',
+      '✓'
+    ];
+
     let activeFormulas = formulasWine;
     if (theme === 'obmep') activeFormulas = formulasObmep;
     else if (theme === 'matematica') activeFormulas = formulasMatematica;
     else if (theme === 'ciencias') activeFormulas = formulasCiencias;
+    else if (theme === 'produtividade') activeFormulas = formulasProdutividade;
 
     // Density
     const countMultiplier = particleDensity === 'high' ? 1.4 : particleDensity === 'subtle' ? 0.6 : 1.0;
@@ -332,6 +345,9 @@ export function MathCanvasBackground({
       } else if (theme === 'ciencias') {
         const scienceTones = ['#2dd4bf', '#34d399', '#38bdf8', '#a7f3d0'];
         color = scienceTones[Math.floor(Math.random() * scienceTones.length)];
+      } else if (theme === 'produtividade') {
+        const prodTones = ['#26d9f5', '#00c9ed', '#38bdf8', '#087eae'];
+        color = prodTones[Math.floor(Math.random() * prodTones.length)];
       } else {
         const wineTones = ['#e11d48', '#9B111E', '#ff4d6d', '#f43f5e'];
         color = wineTones[Math.floor(Math.random() * wineTones.length)];
@@ -627,6 +643,9 @@ export function MathCanvasBackground({
           } else if (theme === 'ciencias') {
             ctx.fillStyle = '#2dd4bf';
             ctx.shadowColor = '#0d9488';
+          } else if (theme === 'produtividade') {
+            ctx.fillStyle = '#6deaff';
+            ctx.shadowColor = '#00c9ed';
           } else {
             ctx.fillStyle = '#f87171';
             ctx.shadowColor = '#9B111E';

@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import { Sparkles } from 'lucide-react';
 import { PerspectiveBook } from './PerspectiveBook';
 
-export type HeroBookTheme = 'wine' | 'obmep' | 'matematica' | 'ciencias';
+export type HeroBookTheme = 'wine' | 'obmep' | 'matematica' | 'ciencias' | 'produtividade';
 
 interface InteractiveHeroBookProps {
   coverImage: string;
@@ -57,6 +57,8 @@ export function InteractiveHeroBook({
         return 'bg-gradient-to-tr from-cyan-500/35 via-blue-600/30 to-amber-400/25';
       case 'ciencias':
         return 'bg-gradient-to-tr from-teal-500/35 via-emerald-500/30 to-cyan-400/25';
+      case 'produtividade':
+        return 'bg-gradient-to-tr from-cyan-500/35 via-sky-500/25 to-blue-600/25';
       case 'wine':
       default:
         return 'bg-gradient-to-tr from-wine-800/40 via-wine-600/25 to-rose-500/20';
@@ -71,6 +73,8 @@ export function InteractiveHeroBook({
         return 'bg-gradient-to-r from-blue-600 via-cyan-600 to-amber-500 text-white border border-cyan-300/60 shadow-blue-950/40';
       case 'ciencias':
         return 'bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-500 text-white border border-teal-300/60 shadow-emerald-950/40';
+      case 'produtividade':
+        return 'bg-gradient-to-r from-cyan-600 via-sky-600 to-blue-600 text-white border border-cyan-300/50 shadow-cyan-950/40';
       case 'wine':
       default:
         return 'bg-gradient-to-r from-wine-800 to-rose-700 text-white border border-rose-400/40 shadow-wine-950/40';
@@ -85,6 +89,8 @@ export function InteractiveHeroBook({
         return 'bg-slate-950/90';
       case 'ciencias':
         return 'bg-[#021814]/90';
+      case 'produtividade':
+        return 'bg-[#030914]/90';
       case 'wine':
       default:
         return 'bg-black/90';
@@ -99,6 +105,8 @@ export function InteractiveHeroBook({
         return 'text-white bg-gradient-to-r from-blue-700 via-cyan-600 to-blue-700 hover:from-blue-600 hover:to-cyan-500 border border-cyan-400/50 shadow-cyan-950/40';
       case 'ciencias':
         return 'text-white bg-gradient-to-r from-emerald-700 via-teal-600 to-emerald-700 hover:from-emerald-600 hover:to-teal-500 border border-teal-400/50 shadow-teal-950/40';
+      case 'produtividade':
+        return 'text-white bg-gradient-to-r from-[#087eae] to-[#14c9e8] hover:from-[#098ec4] hover:to-[#26d9f5] border border-cyan-300/50 shadow-cyan-950/40';
       case 'wine':
       default:
         return 'text-white bg-gradient-to-r from-wine-900 via-wine-800 to-wine-900 hover:from-wine-800 hover:to-wine-700 border border-wine-500/50 shadow-wine-950/40';

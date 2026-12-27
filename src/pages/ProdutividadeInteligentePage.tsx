@@ -16,7 +16,8 @@ import {
   Menu,
   X
 } from 'lucide-react';
-import { PerspectiveBook } from '../components/PerspectiveBook';
+import { InteractiveHeroBook } from '../components/InteractiveHeroBook';
+import { MathCanvasBackground } from '../components/MathCanvasBackground';
 import { motion } from 'framer-motion';
 
 interface ProdutividadeInteligentePageProps {
@@ -175,18 +176,13 @@ export function ProdutividadeInteligentePage({
       {/* ========================================================= */}
       {/* 2. HERO — PRODUTIVIDADE INTELIGENTE                       */}
       {/* ========================================================= */}
-      <section className="pt-32 pb-20 lg:pt-44 lg:pb-32 relative overflow-hidden bg-gradient-to-b from-neutral-950 via-[#0d0305] to-neutral-950">
-        
-        {/* Atmosphere Glowing Effects */}
-        <div className="absolute top-1/4 right-0 w-[600px] h-[600px] bg-wine-800/20 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute -bottom-20 left-0 w-[450px] h-[450px] bg-wine-900/15 rounded-full blur-[110px] pointer-events-none" />
-        <div 
-          className="absolute inset-0 opacity-10 pointer-events-none"
-          style={{
-            backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px)",
-            backgroundSize: "28px 28px"
-          }}
-        />
+      <section className="pt-32 pb-20 lg:pt-44 lg:pb-32 relative overflow-hidden bg-gradient-to-b from-[#05070b] via-[#07121e] to-[#05070b]">
+        {/* Full Interactive Canvas Animation (Cyan/Blue Particles, Formulas & Streaks) */}
+        <MathCanvasBackground theme="produtividade" particleDensity="high" interactive={true} />
+
+        {/* Atmosphere Glowing Effects (Azul e Ciano) */}
+        <div className="absolute top-1/4 right-0 w-[600px] h-[600px] bg-cyan-500/15 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute -bottom-20 left-0 w-[450px] h-[450px] bg-sky-600/15 rounded-full blur-[110px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
@@ -199,29 +195,29 @@ export function ProdutividadeInteligentePage({
               className="lg:col-span-7 text-center lg:text-left"
             >
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wine-900/80 border border-wine-500/40 text-wine-200 text-xs font-bold uppercase tracking-wider mb-6">
-                <Sparkles size={14} className="text-wine-400" />
-                <span>Primeiro Livro Publicado • Vinícius Magagnini</span>
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/70 border border-cyan-400/30 text-[#6deaff] text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full bg-[#19dfff] shadow-[0_0_10px_#19dfff] animate-pulse" />
+                <span>Um Novo Jeito de Aprender • Vinícius Magagnini</span>
               </div>
 
               {/* Title */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12]">
-                Produtividade <span className="bg-gradient-to-r from-wine-400 via-rose-300 to-amber-200 bg-clip-text text-transparent">Inteligente</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08]">
+                Produtividade <span className="bg-gradient-to-r from-white via-[#45e5ff] to-[#0988c5] bg-clip-text text-transparent">Inteligente</span>
               </h1>
               
-              <p className="mt-3 text-xl sm:text-2xl font-serif italic text-wine-200">
-                Do estudo ao resultado.
+              <p className="mt-3 text-xl sm:text-2xl font-serif italic text-cyan-200">
+                Do estudo ao resultado. <strong className="font-sans not-italic text-white font-bold">Transforme sua maneira de aprender.</strong>
               </p>
 
               {/* Tagline from book cover */}
-              <div className="mt-6 p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm max-w-2xl mx-auto lg:mx-0">
-                <p className="text-sm sm:text-base text-neutral-300 font-medium italic leading-relaxed">
-                  "Em um mundo de distrações, quem se supera se torna rei! Não perca mais para si mesmo: organize-se, aprenda a estudar e vença."
+              <div className="mt-6 p-4 rounded-2xl bg-cyan-950/30 border border-cyan-400/20 backdrop-blur-sm max-w-2xl mx-auto lg:mx-0">
+                <p className="text-sm sm:text-base text-neutral-200 font-medium italic leading-relaxed">
+                  "Em um mundo de distrações, quem as supera se torna rei! Não perca mais para si mesmo: organize-se, aprenda a estudar e vença."
                 </p>
               </div>
 
               {/* Back cover description excerpt */}
-              <p className="mt-6 text-sm sm:text-base text-neutral-400 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              <p className="mt-6 text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                 Este não é apenas um livro sobre estudos. É um convite à transformação. Você vai descobrir como estudar de forma eficaz, organizar sua rotina e cultivar uma mentalidade poderosa para vencer o desânimo, a procrastinação e o medo de não ser capaz.
               </p>
 
@@ -231,7 +227,7 @@ export function ProdutividadeInteligentePage({
                   href={CHECKOUT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-wine-800 via-wine-700 to-wine-600 shadow-3d-wine hover:shadow-3d-wine-hover hover:-translate-y-0.5 transition-all group"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-[#087eae] to-[#14c9e8] hover:from-[#098ec4] hover:to-[#26d9f5] shadow-[0_8px_30px_rgba(0,177,220,0.3)] hover:shadow-[0_12px_40px_rgba(0,177,220,0.5)] hover:-translate-y-0.5 transition-all group border border-cyan-300/40"
                 >
                   <Flame size={18} className="text-amber-300 animate-pulse" />
                   <span>Garantir meu exemplar agora</span>
@@ -242,9 +238,9 @@ export function ProdutividadeInteligentePage({
                   <button
                     type="button"
                     onClick={onOpenFlipBook}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl text-base font-bold text-white bg-white/10 hover:bg-white/15 border border-white/20 shadow-sm transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl text-base font-bold text-cyan-100 bg-white/10 hover:bg-white/15 border border-cyan-400/30 shadow-sm transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98] backdrop-blur-md"
                   >
-                    <Sparkles size={18} className="text-wine-400" />
+                    <Sparkles size={18} className="text-[#32dfff]" />
                     <span>Folhear Amostra (18 Pág. 3D)</span>
                   </button>
                 )}
@@ -262,81 +258,99 @@ export function ProdutividadeInteligentePage({
                   }}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl text-base font-semibold text-neutral-300 bg-white/5 hover:bg-white/10 border border-white/15 transition-all cursor-pointer"
                 >
-                  <BookOpen size={18} className="text-wine-400" />
+                  <BookOpen size={18} className="text-[#32dfff]" />
                   <span>Conhecer a obra ↓</span>
                 </a>
               </div>
 
               {/* Highlights */}
-              <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-4 pt-8 border-t border-neutral-800/80 text-left">
+              <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-4 pt-8 border-t border-cyan-900/50 text-left">
                 <div>
-                  <div className="text-wine-400 font-black text-lg">+8 Universidades</div>
+                  <div className="text-[#32dfff] font-black text-lg">+8 Universidades</div>
                   <div className="text-xs text-neutral-400">Aprovações em Federais</div>
                 </div>
                 <div>
-                  <div className="text-wine-400 font-black text-lg">Aprovado na USP</div>
+                  <div className="text-[#32dfff] font-black text-lg">Aprovado na USP</div>
                   <div className="text-xs text-neutral-400">Melhor faculdade do país</div>
                 </div>
                 <div>
-                  <div className="text-wine-400 font-black text-lg">Método Prático</div>
+                  <div className="text-[#32dfff] font-black text-lg">Método Prático</div>
                   <div className="text-xs text-neutral-400">Exatas + Mentalidade</div>
                 </div>
               </div>
             </motion.div>
 
-            {/* Right Showcase: 3D Book & Cover Mockup */}
+            {/* Right Showcase: Interactive 3D Book + Floating Pillars */}
             <motion.div 
               initial={{ opacity: 0, x: 70 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
               className="mt-14 lg:mt-0 lg:col-span-5 flex flex-col items-center justify-center relative"
             >
-              {/* Container with glowing card background */}
-              <div className="relative group w-full max-w-md flex flex-col items-center">
-                <div className="absolute -inset-4 bg-gradient-to-tr from-wine-800/30 via-wine-600/20 to-transparent rounded-3xl blur-2xl opacity-75 group-hover:opacity-100 transition-opacity pointer-events-none" />
-                
-                {/* 3D Perspective Book */}
-                <div 
-                  onClick={onOpenFlipBook}
-                  className={`relative py-4 flex flex-col items-center justify-center [perspective:1200px] ${onOpenFlipBook ? 'cursor-pointer group' : ''}`}
-                  title={onOpenFlipBook ? "Clique para folhear a amostra digital em 3D (18 páginas)" : undefined}
-                >
-                  <PerspectiveBook
-                    size="lg"
-                    coverImage="/assets/produtos/apostilas-academicas/PRODUTIVIDADE INTELIGENTE CAPA.jpeg"
-                    title="Produtividade Inteligente"
-                    subtitle="do estudo ao resultado"
-                    badge="1º Livro Publicado"
-                    isDestaque={true}
-                  />
+              {/* Subtle Orbital Ring */}
+              <div className="absolute w-[340px] h-[340px] sm:w-[390px] sm:h-[390px] rounded-full border border-cyan-400/20 shadow-[0_0_40px_rgba(0,180,255,0.12)] pointer-events-none animate-pulse" />
 
-                  {onOpenFlipBook && (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpenFlipBook();
-                      }}
-                      className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-wine-200 bg-wine-900/80 hover:bg-wine-900 border border-wine-500/40 shadow-sm hover:scale-105 active:scale-95 transition-all cursor-pointer"
-                    >
-                      <Sparkles size={13} className="text-wine-400" />
-                      <span>Folhear amostra oficial (18 pág. 3D)</span>
-                    </button>
-                  )}
-                </div>
+              {/* Floating Elements (Foco, Organização, Resultado, Disciplina) */}
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="hidden sm:flex items-center gap-2 absolute top-6 -left-2 z-30 px-3.5 py-2 rounded-xl border border-cyan-400/30 bg-[#091826]/85 backdrop-blur-md text-[10px] font-bold tracking-widest text-[#d7f8ff] shadow-lg pointer-events-none"
+              >
+                <span className="text-[#32dfff] text-sm">✦</span>
+                <span>FOCO</span>
+              </motion.div>
 
-                {/* Subtitle Card with Quick Summary */}
-                <div className="mt-6 w-full p-5 rounded-2xl bg-neutral-900/90 border border-neutral-800 backdrop-blur-md shadow-2xl text-center">
-                  <div className="flex items-center justify-center gap-2 mb-2 text-xs font-bold text-wine-400 uppercase tracking-wider">
-                    <Award size={15} />
-                    <span>Obra Autoral • Vinícius Magagnini</span>
-                  </div>
-                  <p className="text-xs text-neutral-300 leading-relaxed">
-                    Une exatas, autoconhecimento e desenvolvimento pessoal de um jeito único e jamais visto para sua vida acadêmica.
-                  </p>
+              <motion.div
+                animate={{ y: [0, 10, 0] }}
+                transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
+                className="hidden sm:flex items-center gap-2 absolute top-16 -right-2 z-30 px-3.5 py-2 rounded-xl border border-cyan-400/30 bg-[#091826]/85 backdrop-blur-md text-[10px] font-bold tracking-widest text-[#d7f8ff] shadow-lg pointer-events-none"
+              >
+                <span className="text-[#32dfff] text-sm">✓</span>
+                <span>ORGANIZAÇÃO</span>
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, 10, 0] }}
+                transition={{ duration: 4.4, repeat: Infinity, ease: "easeInOut" }}
+                className="hidden sm:flex items-center gap-2 absolute bottom-20 -left-2 z-30 px-3.5 py-2 rounded-xl border border-cyan-400/30 bg-[#091826]/85 backdrop-blur-md text-[10px] font-bold tracking-widest text-[#d7f8ff] shadow-lg pointer-events-none"
+              >
+                <span className="text-[#32dfff] text-sm">↗</span>
+                <span>RESULTADO</span>
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
+                className="hidden sm:flex items-center gap-2 absolute bottom-14 -right-2 z-30 px-3.5 py-2 rounded-xl border border-cyan-400/30 bg-[#091826]/85 backdrop-blur-md text-[10px] font-bold tracking-widest text-[#d7f8ff] shadow-lg pointer-events-none"
+              >
+                <span className="text-[#32dfff] text-sm">✧</span>
+                <span>DISCIPLINA</span>
+              </motion.div>
+
+              <InteractiveHeroBook
+                coverImage="/assets/produtos/apostilas-academicas/PRODUTIVIDADE INTELIGENTE CAPA.jpeg"
+                title="Produtividade Inteligente"
+                subtitle="do estudo ao resultado"
+                badge="1º Livro Publicado"
+                flipBookLabel="Folhear amostra interativa (18 pág. 3D)"
+                theme="produtividade"
+                extraBadge={{
+                  icon: "🧠",
+                  text: "Do Estudo ao Resultado"
+                }}
+                onOpenFlipBook={onOpenFlipBook}
+              />
+
+              {/* Subtitle Card with Quick Summary */}
+              <div className="mt-6 w-full max-w-md p-5 rounded-2xl bg-[#091826]/80 border border-cyan-400/20 backdrop-blur-md shadow-2xl text-center">
+                <div className="flex items-center justify-center gap-2 mb-2 text-xs font-bold text-[#32dfff] uppercase tracking-wider">
+                  <Award size={15} />
+                  <span>Obra Autoral • Vinícius Magagnini</span>
                 </div>
+                <p className="text-xs text-neutral-300 leading-relaxed">
+                  Une exatas, autoconhecimento e desenvolvimento pessoal de um jeito único e jamais visto para sua vida acadêmica.
+                </p>
               </div>
-
             </motion.div>
 
           </div>
