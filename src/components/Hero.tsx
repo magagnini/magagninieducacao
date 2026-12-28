@@ -12,6 +12,13 @@ import { MathCanvasBackground } from './MathCanvasBackground';
 // =========================================================================
 const MODO_HERO: 'animacao' | 'V1OFC' = 'animacao';
 
+// =========================================================================
+// MODO DE TRANSIÇÃO DA HERO:
+// 'caixa' => Sem blur branco no rodapé (conecta com a caixa da seção de perfis)
+// 'blur'  => Blur branco clássico no rodapé da Hero
+// =========================================================================
+const MODO_TRANSICAO_HERO: 'caixa' | 'blur' = 'caixa';
+
 interface HeroProps {
   onOpenFlipBook?: () => void;
 }
@@ -44,7 +51,9 @@ export function Hero({ onOpenFlipBook }: HeroProps = {}) {
         />
 
         {/* Velvet bottom gradient transitioning smoothly */}
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white via-white/10 to-transparent opacity-95" />
+        {MODO_TRANSICAO_HERO === 'blur' && (
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white via-white/10 to-transparent opacity-95" />
+        )}
 
         {/* High-tech geometric matrix dots */}
         <div 

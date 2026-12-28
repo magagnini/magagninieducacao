@@ -218,11 +218,11 @@ export function AtheneumPage({ onBackToMagagnini }: AtheneumPageProps) {
             pinch={0.5}
             nodes={1}
             angle={0}
-            glow={0.02}
+            glow={0.015}
             falloff={0.6}
-            thickness={1.1}
-            brightness={0.6}
-            opacity={1}
+            thickness={1.0}
+            brightness={0.42}
+            opacity={0.45}
             depth={0}
             pulses={0}
             mirror
@@ -236,6 +236,8 @@ export function AtheneumPage({ onBackToMagagnini }: AtheneumPageProps) {
             paused={false}
           />
         </div>
+        {/* Subtle dark readability scrim behind hero text */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#090204]/85 via-[#090204]/50 to-transparent pointer-events-none z-[1]" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
           <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-center">

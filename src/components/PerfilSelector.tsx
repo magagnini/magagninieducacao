@@ -1,6 +1,13 @@
 import { GraduationCap, Users, Building2, ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+// =========================================================================
+// MODO DA SEÇÃO DE PERFIS:
+// 'caixa'  => Caixa arredondada com leve contraste que sobe na transição da Hero
+// 'padrao' => Seção branca padrão sem caixa externa
+// =========================================================================
+const MODO_CAIXA_PERFIL: 'caixa' | 'padrao' = 'caixa';
+
 interface PerfilSelectorProps {
   onSelectProfile: (profile: 'alunos' | 'professores' | 'gestores') => void;
 }
@@ -58,11 +65,31 @@ export function PerfilSelector({ onSelectProfile }: PerfilSelectorProps) {
   ];
 
   return (
-    <section id="perfis" className="py-24 bg-white relative overflow-hidden border-b border-neutral-100">
+    <section
+      id="perfis"
+      className={
+        MODO_CAIXA_PERFIL === 'caixa'
+          ? 'pb-24 pt-0 bg-white relative border-b border-neutral-100'
+          : 'py-24 bg-white relative overflow-hidden border-b border-neutral-100'
+      }
+    >
       {/* Background Ambient Accents */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-wine-50/50 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div
+        className={
+          MODO_CAIXA_PERFIL === 'caixa'
+            ? 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 -mt-14 sm:-mt-20'
+            : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10'
+        }
+      >
+        <div
+          className={
+            MODO_CAIXA_PERFIL === 'caixa'
+              ? 'rounded-[2rem] sm:rounded-[2.75rem] bg-[#f6f4f5] border border-neutral-200/90 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.18)] px-5 py-12 sm:p-14'
+              : ''
+          }
+        >
         
         {/* Section Header */}
         <motion.div 
@@ -187,6 +214,7 @@ export function PerfilSelector({ onSelectProfile }: PerfilSelectorProps) {
               </motion.div>
             );
           })}
+        </div>
         </div>
 
       </div>

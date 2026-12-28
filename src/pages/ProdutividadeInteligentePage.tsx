@@ -576,8 +576,12 @@ export function ProdutividadeInteligentePage({
                 Vinícius Magagnini Lima
               </h2>
 
+              <p className="text-base text-neutral-300 leading-relaxed mb-4">
+                Educador, escritor e fundador da <strong>Magagnini Educação</strong>. Graduando em Licenciatura em Matemática pela <strong>Universidade de São Paulo (USP)</strong>, onde ingressou por meio da FUVEST e do Provão Paulista. Medalhista da OBMEP e professor do Programa de Iniciação Científica (PIC), atua na formação de estudantes e no desenvolvimento de soluções educacionais.
+              </p>
+
               <p className="text-base text-neutral-300 leading-relaxed mb-6">
-                Educador, autor e fundador da <strong>Magagnini Educação</strong>. Conquistou aprovação na <strong>Universidade de São Paulo (USP)</strong> — considerada a melhor universidade do país — e em mais de <strong>8 universidades federais</strong> de ponta.
+                É criador do canal <strong>Matcomvini</strong>, no YouTube, que ultrapassa 600 mil visualizações, e autor de <strong>Produtividade Inteligente</strong>, obra voltada ao desenvolvimento pessoal, à organização e ao aprimoramento da aprendizagem. Também desenvolve materiais didáticos preparatórios para grandes avaliações, como o Provão Paulista e a OBMEP, incluindo uma apostila com 100 questões e resoluções comentadas.
               </p>
 
               <p className="text-sm text-neutral-400 leading-relaxed mb-8">
@@ -649,6 +653,16 @@ export function ProdutividadeInteligentePage({
               <div className="flex items-center gap-3">
                 <CheckCircle2 size={18} className="text-wine-400 flex-shrink-0" />
                 <span>Garantia incondicional de 7 dias</span>
+              </div>
+            </div>
+
+            <div className="mb-8 pt-6 border-t border-neutral-800/80 flex flex-col items-center">
+              <span className="text-xs uppercase tracking-widest text-neutral-400 font-semibold mb-1">
+                Investimento Único
+              </span>
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-sm font-bold text-neutral-400">por</span>
+                <span className="text-4xl sm:text-5xl font-black text-white tracking-tight">R$ 26,99</span>
               </div>
             </div>
 

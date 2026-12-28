@@ -24,6 +24,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import WebThreads from '../components/WebThreads';
+import { motion } from 'framer-motion';
 
 const WHATSAPP_URL = "https://wa.me/5511998713683?text=Ol%C3%A1!%20Quero%20falar%20sobre%20o%20Themis%20Class";
 
@@ -217,11 +218,11 @@ export function ThemisPage({ onBackToMagagnini }: ThemisPageProps) {
             pinch={0.5}
             nodes={1}
             angle={0}
-            glow={0.02}
+            glow={0.015}
             falloff={0.6}
-            thickness={1.1}
-            brightness={0.6}
-            opacity={1}
+            thickness={1.0}
+            brightness={0.42}
+            opacity={0.45}
             depth={0}
             pulses={0}
             mirror
@@ -235,6 +236,8 @@ export function ThemisPage({ onBackToMagagnini }: ThemisPageProps) {
             paused={false}
           />
         </div>
+        {/* Subtle dark readability scrim behind hero text */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#090204]/85 via-[#090204]/50 to-transparent pointer-events-none z-[1]" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
           <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
@@ -374,23 +377,30 @@ export function ThemisPage({ onBackToMagagnini }: ThemisPageProps) {
       {/* ========================================================= */}
       {/* 3. SEÇÃO — O PROBLEMA                                     */}
       {/* ========================================================= */}
-      <section className="py-20 bg-neutral-950 text-white relative">
+      <section className="py-20 bg-neutral-950 text-white relative overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-wine-400 text-xs font-bold uppercase tracking-widest block mb-3">
-            O Desafio da Rotina Escolar
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-            Quando a informação não chega, o problema continua.
-          </h2>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <span className="text-wine-400 text-xs font-bold uppercase tracking-widest block mb-3">
+              O Desafio da Rotina Escolar
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+              Quando a informação não chega, o problema continua.
+            </h2>
 
-          <div className="mt-8 text-lg sm:text-xl text-neutral-300 max-w-3xl mx-auto space-y-4 leading-relaxed">
-            <p>
-              Na rotina escolar, uma ocorrência pode acontecer em poucos minutos.
-            </p>
-            <p>
-              Mas registrar, acompanhar, comunicar a família e manter tudo organizado pode consumir muito mais tempo da equipe gestora e dos professores.
-            </p>
-          </div>
+            <div className="mt-8 text-lg sm:text-xl text-neutral-300 max-w-3xl mx-auto space-y-4 leading-relaxed">
+              <p>
+                Na rotina escolar, uma ocorrência pode acontecer em poucos minutos.
+              </p>
+              <p>
+                Mas registrar, acompanhar, comunicar a família e manter tudo organizado pode consumir muito mais tempo da equipe gestora e dos professores.
+              </p>
+            </div>
+          </motion.div>
 
           {/* Cards dos problemas comuns */}
           <div className="mt-12 grid grid-cols-2 md:grid-cols-3 gap-4 text-left">
@@ -402,19 +412,32 @@ export function ThemisPage({ onBackToMagagnini }: ThemisPageProps) {
               'Conversas informais',
               'Informações na memória'
             ].map((item, idx) => (
-              <div key={idx} className="bg-neutral-900 border border-neutral-800 p-4 rounded-xl flex items-center gap-3 text-neutral-300">
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
+                className="bg-neutral-900 border border-neutral-800 hover:border-wine-700/60 p-4 rounded-xl flex items-center gap-3 text-neutral-300 transition-colors"
+              >
                 <span className="w-2 h-2 rounded-full bg-wine-500 flex-shrink-0" />
                 <span className="text-sm font-semibold">{item}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
 
           {/* Frase de impacto */}
-          <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-wine-950 via-neutral-900 to-wine-950 border border-wine-800/40 max-w-3xl mx-auto shadow-2xl">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 20 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-14 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-wine-950 via-neutral-900 to-wine-950 border border-wine-800/40 max-w-3xl mx-auto shadow-2xl"
+          >
             <p className="text-xl sm:text-2xl font-serif font-bold text-white leading-snug">
               “A comunicação com a família não deveria depender do fim do bimestre.”
             </p>
-          </div>
+          </motion.div>
         </div>
       </section>
 
