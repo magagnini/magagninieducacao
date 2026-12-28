@@ -20,6 +20,7 @@ import {
   Zap,
   Check
 } from 'lucide-react';
+import WebThreads from '../components/WebThreads';
 
 const WHATSAPP_URL = "https://wa.me/5511998713683?text=Ola!%20Gostaria%20de%20falar%20sobre%20o%20Atheneum%20Lib";
 
@@ -201,27 +202,61 @@ export function AtheneumPage({ onBackToMagagnini }: AtheneumPageProps) {
       {/* ========================================================= */}
       {/* 2. HERO — PRIMEIRA DOBRA                                  */}
       {/* ========================================================= */}
-      <section id="inicio" className="pt-32 pb-20 lg:pt-44 lg:pb-28 bg-gradient-to-b from-neutral-50 via-white to-white overflow-hidden relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="inicio" className="pt-32 pb-20 lg:pt-44 lg:pb-28 bg-[#090204] text-white overflow-hidden relative">
+        {/* WebThreads Background Animation */}
+        <div className="absolute inset-0 pointer-events-auto z-0">
+          <WebThreads
+            colors={["#af0000", "#534a53"]}
+            coreColor="#FFFFFF"
+            threadCount={6}
+            spread={0.18}
+            lightMode={false}
+            speed={0.2}
+            frequency={5}
+            taper={1}
+            position={0.5}
+            pinch={0.5}
+            nodes={1}
+            angle={0}
+            glow={0.02}
+            falloff={0.6}
+            thickness={1.1}
+            brightness={0.6}
+            opacity={1}
+            depth={0}
+            pulses={0}
+            mirror
+            shimmer={false}
+            fade={0}
+            grain={0.05}
+            intro
+            mouseInteraction
+            mouseStrength={0.5}
+            pulseOnClick
+            paused={false}
+          />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
           <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
             
-            <div className="lg:col-span-7 text-center lg:text-left">
+            <div className="lg:col-span-7 text-center lg:text-left pointer-events-auto">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wine-50 border border-wine-200 text-wine-800 text-xs font-bold uppercase tracking-wider mb-6">
-                <Sparkles size={14} className="text-wine-700" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wine-950/80 border border-wine-500/40 text-wine-200 text-xs font-bold uppercase tracking-wider mb-6 backdrop-blur-md">
+                <Sparkles size={14} className="text-wine-400" />
                 <span>O aplicativo completo para gestão de bibliotecas</span>
               </div>
 
               {/* Headline */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-neutral-950 tracking-tight leading-[1.15]">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
                 Controle acervo, empréstimos e usuários em um único sistema{' '}
-                <span className="text-wine-800 underline decoration-wine-200 decoration-wavy decoration-2">
+                <span className="text-rose-400 underline decoration-wine-500/60 decoration-wavy decoration-2">
                   simples, organizado e confiável.
                 </span>
               </h1>
 
               {/* Subheadline */}
-              <p className="mt-6 text-lg sm:text-xl text-neutral-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              <p className="mt-6 text-lg sm:text-xl text-neutral-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                 Elimine livros perdidos, anotações manuais e planilhas confusas. Tenha o controle total da biblioteca escolar na palma da mão, com treinamento passo a passo incluso.
               </p>
 
@@ -229,7 +264,7 @@ export function AtheneumPage({ onBackToMagagnini }: AtheneumPageProps) {
               <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
                 <a
                   href="#planos"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-wine-800 to-wine-900 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all border border-wine-600/40"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-wine-800 to-wine-700 shadow-3d-wine hover:shadow-3d-wine-hover hover:-translate-y-0.5 transition-all border border-wine-500/40"
                 >
                   <span>Começar Agora</span>
                   <ArrowRight size={18} />
@@ -237,31 +272,31 @@ export function AtheneumPage({ onBackToMagagnini }: AtheneumPageProps) {
 
                 <a
                   href="#como-funciona"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl text-base font-semibold text-neutral-700 bg-white border border-neutral-300 hover:border-wine-800 hover:text-wine-800 shadow-sm transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl text-base font-semibold text-white bg-white/10 border border-white/20 hover:bg-white/15 shadow-sm transition-all backdrop-blur-md"
                 >
                   <span>Ver Como Funciona ↓</span>
                 </a>
               </div>
 
               {/* Trust markers */}
-              <div className="mt-8 pt-6 border-t border-neutral-200/80 flex flex-wrap gap-6 justify-center lg:justify-start text-xs font-semibold text-neutral-500">
+              <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-6 justify-center lg:justify-start text-xs font-semibold text-neutral-300">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-wine-700" />
+                  <CheckCircle2 size={16} className="text-wine-400" />
                   <span>Sem limites de acervo</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-wine-700" />
+                  <CheckCircle2 size={16} className="text-wine-400" />
                   <span>Acesso 100% online</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-wine-700" />
+                  <CheckCircle2 size={16} className="text-wine-400" />
                   <span>Curso em vídeo incluso</span>
                 </div>
               </div>
             </div>
 
             {/* Right: Live Interactive Software Mockup */}
-            <div className="mt-12 lg:mt-0 lg:col-span-5 relative">
+            <div className="mt-12 lg:mt-0 lg:col-span-5 relative pointer-events-auto">
               <div className="relative rounded-3xl bg-neutral-950 p-4 sm:p-5 border border-neutral-800 shadow-2xl overflow-hidden">
                 
                 {/* Window header */}

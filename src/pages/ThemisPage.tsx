@@ -23,6 +23,7 @@ import {
   Play,
   ExternalLink
 } from 'lucide-react';
+import WebThreads from '../components/WebThreads';
 
 const WHATSAPP_URL = "https://wa.me/5511998713683?text=Ol%C3%A1!%20Quero%20falar%20sobre%20o%20Themis%20Class";
 
@@ -200,27 +201,61 @@ export function ThemisPage({ onBackToMagagnini }: ThemisPageProps) {
       {/* ========================================================= */}
       {/* 2. HERO — PRIMEIRA DOBRA                                  */}
       {/* ========================================================= */}
-      <section id="inicio" className="pt-32 pb-20 lg:pt-44 lg:pb-28 bg-gradient-to-b from-neutral-50 via-white to-white overflow-hidden relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="inicio" className="pt-32 pb-20 lg:pt-44 lg:pb-28 bg-[#090204] text-white overflow-hidden relative">
+        {/* WebThreads Background Animation */}
+        <div className="absolute inset-0 pointer-events-auto z-0">
+          <WebThreads
+            colors={["#af0000", "#534a53"]}
+            coreColor="#FFFFFF"
+            threadCount={6}
+            spread={0.18}
+            lightMode={false}
+            speed={0.2}
+            frequency={5}
+            taper={1}
+            position={0.5}
+            pinch={0.5}
+            nodes={1}
+            angle={0}
+            glow={0.02}
+            falloff={0.6}
+            thickness={1.1}
+            brightness={0.6}
+            opacity={1}
+            depth={0}
+            pulses={0}
+            mirror
+            shimmer={false}
+            fade={0}
+            grain={0.05}
+            intro
+            mouseInteraction
+            mouseStrength={0.5}
+            pulseOnClick
+            paused={false}
+          />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
           <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
             
-            <div className="lg:col-span-7 text-center lg:text-left">
+            <div className="lg:col-span-7 text-center lg:text-left pointer-events-auto">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wine-50 border border-wine-200 text-wine-800 text-xs font-bold uppercase tracking-wider mb-6">
-                <Sparkles size={14} className="text-wine-700" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wine-950/80 border border-wine-500/40 text-wine-200 text-xs font-bold uppercase tracking-wider mb-6 backdrop-blur-md">
+                <Sparkles size={14} className="text-wine-400" />
                 <span>Gestão Escolar de Ocorrências e Acompanhamento</span>
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-neutral-950 tracking-tight leading-[1.15]">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
                 A comunicação escolar não precisa esperar a{' '}
-                <span className="text-wine-800 underline decoration-wine-200 decoration-wavy decoration-2">
+                <span className="text-rose-400 underline decoration-wine-500/60 decoration-wavy decoration-2">
                   reunião de pais.
                 </span>
               </h1>
 
               {/* Subheadline */}
-              <p className="mt-6 text-lg sm:text-xl text-neutral-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              <p className="mt-6 text-lg sm:text-xl text-neutral-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                 Com o Themis Class, sua escola registra ocorrências, acompanha desdobramentos e mantém as famílias informadas de forma organizada, rápida e segura.
               </p>
 
@@ -230,7 +265,7 @@ export function ThemisPage({ onBackToMagagnini }: ThemisPageProps) {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-wine-800 to-wine-900 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all border border-wine-600/40"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-wine-800 to-wine-700 shadow-3d-wine hover:shadow-3d-wine-hover hover:-translate-y-0.5 transition-all border border-wine-500/40"
                 >
                   <span>Quero conhecer o Themis Class</span>
                   <ArrowRight size={18} />
@@ -245,32 +280,32 @@ export function ThemisPage({ onBackToMagagnini }: ThemisPageProps) {
                       el.scrollIntoView({ behavior: 'smooth' });
                     }
                   }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-base font-semibold text-neutral-800 bg-white border border-neutral-300 hover:border-wine-800 hover:text-wine-800 shadow-sm transition-all group cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-base font-semibold text-white bg-white/10 border border-white/20 hover:bg-white/15 shadow-sm transition-all group cursor-pointer backdrop-blur-md"
                 >
-                  <Play size={16} className="text-wine-800 fill-wine-800 group-hover:scale-110 transition-transform" />
+                  <Play size={16} className="text-rose-400 fill-rose-400 group-hover:scale-110 transition-transform" />
                   <span>Assistir Demonstração</span>
                 </a>
               </div>
 
               {/* Trust markers */}
-              <div className="mt-8 pt-6 border-t border-neutral-200/80 flex flex-wrap gap-6 justify-center lg:justify-start text-xs font-semibold text-neutral-500">
+              <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-6 justify-center lg:justify-start text-xs font-semibold text-neutral-300">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-wine-700" />
+                  <CheckCircle2 size={16} className="text-wine-400" />
                   <span>Sem anotações espalhadas</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-wine-700" />
+                  <CheckCircle2 size={16} className="text-wine-400" />
                   <span>Histórico do aluno centralizado</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-wine-700" />
+                  <CheckCircle2 size={16} className="text-wine-400" />
                   <span>Controle total por perfil</span>
                 </div>
               </div>
             </div>
 
             {/* Right: UI Mockup Preview */}
-            <div className="mt-12 lg:mt-0 lg:col-span-5 relative">
+            <div className="mt-12 lg:mt-0 lg:col-span-5 relative pointer-events-auto">
               <div className="relative mx-auto rounded-3xl bg-neutral-900 p-2 sm:p-3 shadow-2xl border border-neutral-800">
                 {/* Simulated window header */}
                 <div className="flex items-center justify-between px-3 py-2 border-b border-neutral-800">

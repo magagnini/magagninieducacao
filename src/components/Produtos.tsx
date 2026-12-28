@@ -5,7 +5,7 @@ import { Sparkles, ArrowRight, CheckCircle2, Calculator, Microscope, GraduationC
 import type { FlipBookType } from './FlipBookModal';
 
 interface ProdutosProps {
-  onNavigate?: (page: 'provao-paulista' | 'obmep' | 'matematica' | 'ciencias' | 'themis' | 'atheneum') => void;
+  onNavigate?: (page: 'provao-paulista' | 'obmep' | 'matematica' | 'ciencias' | 'themis' | 'atheneum' | 'produtividade-inteligente') => void;
   onOpenFlipBook?: (type: FlipBookType) => void;
 }
 
@@ -26,7 +26,8 @@ function ProductCard({
   const isCiencias = produto.id.startsWith('ciencias');
   const isObmep = produto.id === 'obmep-vol-1';
   const isProvao = produto.id === 'provao-paulista';
-  const hasFlipBook = isMatematica || isCiencias || isObmep || isProvao;
+  const isProdutividade = produto.id === 'produtividade-inteligente';
+  const hasFlipBook = isMatematica || isCiencias || isObmep || isProvao || isProdutividade;
 
   const tooltipText = isMatematica 
     ? 'Clique para folhear a amostra 3D de Matemática'
@@ -36,6 +37,8 @@ function ProductCard({
     ? 'Clique para folhear a amostra 3D da OBMEP'
     : isProvao
     ? 'Clique para folhear a amostra 3D do Provão Paulista'
+    : isProdutividade
+    ? 'Clique para folhear a amostra 3D de Produtividade Inteligente'
     : undefined;
 
   return (
@@ -52,6 +55,7 @@ function ProductCard({
           else if (isCiencias) onOpenFlipBook('ciencias');
           else if (isObmep) onOpenFlipBook('obmep');
           else if (isProvao) onOpenFlipBook('provao-paulista');
+          else if (isProdutividade) onOpenFlipBook('produtividade-inteligente');
         }}
         className={`relative pt-6 pb-2 px-4 flex items-center justify-center overflow-hidden bg-gradient-to-b from-gray-50/80 to-transparent rounded-t-3xl min-h-[290px] ${
           hasFlipBook ? 'cursor-pointer' : ''
@@ -174,6 +178,20 @@ function ProductCard({
               <span>Folhear 9 Páginas (3D)</span>
             </button>
           )}
+
+          {isProdutividade && onOpenFlipBook && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenFlipBook('produtividade-inteligente');
+              }}
+              className="w-full py-2.5 px-4 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 border border-neutral-300 transition-colors cursor-pointer"
+            >
+              <Sparkles size={13} className="text-wine-800" />
+              <span>Folhear 18 Páginas (3D)</span>
+            </button>
+          )}
         </div>
       </div>
     </div>
@@ -187,6 +205,8 @@ export function Produtos({ onNavigate, onOpenFlipBook }: ProdutosProps) {
       onNavigate('obmep');
     } else if (prodId === 'provao-paulista') {
       onNavigate('provao-paulista');
+    } else if (prodId === 'produtividade-inteligente') {
+      onNavigate('produtividade-inteligente');
     } else if (prodId.startsWith('matematica')) {
       onNavigate('matematica');
     } else if (prodId.startsWith('ciencias')) {
@@ -213,14 +233,15 @@ export function Produtos({ onNavigate, onOpenFlipBook }: ProdutosProps) {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {produtos.apostilasAcademicas.map((prod) => (
               <ProductCard 
                 key={prod.id} 
                 produto={prod} 
-                actionText="Conhecer apostila completa" 
+                actionText={prod.id === 'produtividade-inteligente' ? 'Conhecer livro completo' : 'Conhecer apostila completa'} 
                 bookSize="default"
                 onSelect={() => handleSelectProduct(prod.id)}
+                onOpenFlipBook={onOpenFlipBook}
               />
             ))}
           </div>

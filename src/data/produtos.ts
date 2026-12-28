@@ -52,6 +52,24 @@ export const produtos = {
       ],
       linkCompra: 'https://pay.cakto.com.br/ypkhicy_752822',
       ativo: true
+    },
+    {
+      id: 'produtividade-inteligente',
+      nome: 'Produtividade Inteligente',
+      subtitulo: 'Do Estudo ao Resultado',
+      descricao: 'Método prático para organizar sua rotina, vencer a procrastinação, estudar com foco e conquistar grandes aprovações.',
+      imagem: '/assets/produtos/apostilas-academicas/PRODUTIVIDADE INTELIGENTE CAPA.jpeg',
+      categoria: 'academica' as const,
+      detalhe: 'Livro • Método Prático',
+      destaque: true,
+      vantagens: [
+        'Estratégias de foco e disciplina aplicadas aos estudos',
+        'Técnicas reais de quem foi aprovado em +8 federais e na USP',
+        'Formato digital interativo para ler em qualquer dispositivo',
+        '18 páginas de amostra gratuita disponíveis em 3D'
+      ],
+      linkCompra: 'https://pay.cakto.com.br/un24g4z_1240721',
+      ativo: true
     }
   ],
 

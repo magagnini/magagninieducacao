@@ -19,6 +19,7 @@ import {
   Atom
 } from 'lucide-react';
 import { PerspectiveBook } from '../components/PerspectiveBook';
+import BounceCards from '../components/BounceCards';
 import { ApostilasCarousel } from '../components/ApostilasCarousel';
 import { produtos } from '../data/produtos';
 import { motion } from 'framer-motion';
@@ -205,102 +206,135 @@ export function ProfessoresPage({
       {/* ========================================================= */}
       {/* 2. HERO — PROFESSORES                                     */}
       {/* ========================================================= */}
-      <section className="pt-32 pb-20 lg:pt-44 lg:pb-32 bg-gradient-to-b from-neutral-950 via-[#0a0204] to-neutral-950 text-white relative overflow-hidden">
+      <section className="pt-32 pb-20 lg:pt-44 lg:pb-28 bg-gradient-to-b from-neutral-950 via-[#0a0204] to-neutral-950 text-white relative overflow-hidden">
         {/* Glow Effects */}
-        <div className="absolute top-1/4 right-0 w-[550px] h-[550px] bg-wine-800/25 rounded-full blur-[130px] pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-wine-800/20 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute -bottom-20 left-0 w-[400px] h-[400px] bg-wine-900/20 rounded-full blur-[100px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
-            
-            <motion.div 
-              initial={{ opacity: 0, x: -70 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-7 text-center lg:text-left"
-            >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wine-900/60 border border-wine-500/40 text-wine-200 text-xs font-bold uppercase tracking-wider mb-6">
-                <Users size={15} className="text-wine-400" />
-                <span>Área do Professor • Apoio à Prática Pedagógica</span>
-              </div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col items-center"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-wine-900/60 border border-wine-500/40 text-wine-200 text-xs font-bold uppercase tracking-wider mb-6">
+              <Users size={15} className="text-wine-400" />
+              <span>Área do Professor • Apoio à Prática Pedagógica</span>
+            </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
-                Mais recursos para ensinar. Mais caminhos para aprender.
-              </h1>
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.08] max-w-5xl mx-auto">
+              Mais recursos para ensinar.{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-wine-300 to-amber-200">
+                Mais caminhos para aprender.
+              </span>
+            </h1>
 
-              <p className="mt-6 text-lg sm:text-xl text-neutral-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                Materiais educacionais e conteúdos que ajudam você a organizar suas aulas, diversificar atividades e apoiar estudantes com diferentes necessidades de aprendizagem.
+            <p className="mt-6 text-lg sm:text-xl lg:text-2xl text-neutral-300 leading-relaxed max-w-3xl mx-auto">
+              Materiais educacionais e conteúdos que ajudam você a organizar suas aulas, diversificar atividades e apoiar estudantes com diferentes necessidades de aprendizagem.
+            </p>
+          </motion.div>
+
+          {/* BounceCards com Capas das Apostilas Adaptadas */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-10 mb-6 flex flex-col items-center justify-center overflow-visible"
+          >
+            <div className="scale-[0.72] sm:scale-95 md:scale-100 origin-center flex justify-center">
+              <BounceCards
+                images={[
+                  {
+                    src: '/assets/produtos/atividades-adaptadas/matematica-6-ano.png',
+                    alt: 'Apostila Adaptada de Matemática — 6º Ano'
+                  },
+                  {
+                    src: '/assets/produtos/atividades-adaptadas/ciencias-7-ano.png',
+                    alt: 'Apostila Adaptada de Ciências — 7º Ano'
+                  },
+                  {
+                    src: '/assets/produtos/atividades-adaptadas/apostilao-matematica-anos-finais.png',
+                    alt: 'Apostilão de Matemática — Anos Finais'
+                  },
+                  {
+                    src: '/assets/produtos/atividades-adaptadas/apostilao-ciencias-anos-finais.png',
+                    alt: 'Apostilão de Ciências — Anos Finais'
+                  },
+                  {
+                    src: '/assets/produtos/atividades-adaptadas/matematica-9-ano.png',
+                    alt: 'Apostila Adaptada de Matemática — 9º Ano'
+                  }
+                ]}
+                containerWidth={540}
+                containerHeight={330}
+                cardSize={185}
+                aspectRatio="3 / 4"
+                spread={88}
+                rotation={12}
+                arc={36}
+                pushDistance={155}
+                hoverScale={1.08}
+                bounciness={0.6}
+                animationDelay={0.35}
+                animationStagger={0.06}
+                borderWidth={4}
+                borderColor="#ffffff"
+                radius={20}
+                shadow
+                enableHover
+                onCardClick={(index) => {
+                  if (!onOpenFlipBook) return;
+                  if (index === 1 || index === 3) {
+                    onOpenFlipBook('ciencias');
+                  } else {
+                    onOpenFlipBook('matematica');
+                  }
+                }}
+              />
+            </div>
+
+            {onOpenFlipBook && (
+              <p className="mt-1 text-xs font-medium text-neutral-400 flex items-center gap-1.5">
+                <Sparkles size={12} className="text-wine-400" />
+                <span>Passe o mouse ou clique em qualquer capa para folhear a amostra em 3D</span>
               </p>
+            )}
+          </motion.div>
 
-              <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
-                <a
-                  href="#materiais-adaptados"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-wine-800 to-wine-700 shadow-3d-wine hover:shadow-3d-wine-hover hover:-translate-y-0.5 transition-all"
-                >
-                  <BookOpen size={18} />
-                  <span>Conhecer materiais adaptados</span>
-                </a>
-
-                <a
-                  href="#conteudos-canal"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl text-base font-semibold text-neutral-200 bg-white/10 hover:bg-white/15 border border-white/20 transition-all backdrop-blur-md"
-                >
-                  <YoutubeIcon size={18} className="text-red-400" />
-                  <span>Explorar conteúdos gratuitos</span>
-                </a>
-              </div>
-
-              {/* Highlights */}
-              <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-4 pt-8 border-t border-neutral-800/80 text-left">
-                <div>
-                  <div className="text-wine-400 font-bold text-lg">+1.000 Atividades</div>
-                  <div className="text-xs text-neutral-400">Matemática & Ciências</div>
-                </div>
-                <div>
-                  <div className="text-wine-400 font-bold text-lg">BNCC Integrada</div>
-                  <div className="text-xs text-neutral-400">Alinhamento curricular</div>
-                </div>
-                <div>
-                  <div className="text-wine-400 font-bold text-lg">Pronto para Uso</div>
-                  <div className="text-xs text-neutral-400">PDFs em alta resolução</div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Right: Book Showcase Preview */}
-            <motion.div 
-              initial={{ opacity: 0, x: 70 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-14 lg:mt-0 lg:col-span-5 flex flex-col items-center justify-center relative"
+          {/* Botões logo em seguida */}
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a
+              href="#materiais-adaptados"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-wine-800 to-wine-700 shadow-3d-wine hover:shadow-3d-wine-hover hover:-translate-y-0.5 transition-all"
             >
-              <div 
-                onClick={() => onOpenFlipBook?.('matematica')}
-                className="relative group cursor-pointer"
-                title="Clique para folhear a amostra digital 3D"
-              >
-                <div className="absolute -inset-4 bg-wine-800/30 rounded-3xl blur-2xl opacity-75 pointer-events-none" />
-                <PerspectiveBook
-                  size="lg"
-                  coverImage="/assets/produtos/atividades-adaptadas/apostilao-matematica-anos-finais.png"
-                  title="Apostilão de Matemática"
-                  subtitle="Anos Finais (+500 atividades)"
-                  badge="BNCC • Anos Finais"
-                  isDestaque={true}
-                />
-              </div>
+              <BookOpen size={18} />
+              <span>Conhecer materiais adaptados</span>
+            </a>
 
-              {onOpenFlipBook && (
-                <button
-                  onClick={() => onOpenFlipBook?.('matematica')}
-                  className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-wine-200 bg-white/10 hover:bg-white/15 border border-white/20 shadow-md backdrop-blur-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
-                >
-                  <Sparkles size={13} className="text-wine-400" />
-                  <span>Folhear amostra interativa (13 pág.)</span>
-                </button>
-              )}
-            </motion.div>
+            <a
+              href="#conteudos-canal"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl text-base font-semibold text-neutral-200 bg-white/10 hover:bg-white/15 border border-white/20 transition-all backdrop-blur-md"
+            >
+              <YoutubeIcon size={18} className="text-red-400" />
+              <span>Explorar conteúdos gratuitos</span>
+            </a>
+          </div>
 
+          {/* Highlights */}
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto pt-8 border-t border-neutral-800/80 text-center">
+            <div>
+              <div className="text-wine-400 font-bold text-lg">+1.000 Atividades</div>
+              <div className="text-xs text-neutral-400">Matemática & Ciências</div>
+            </div>
+            <div>
+              <div className="text-wine-400 font-bold text-lg">BNCC Integrada</div>
+              <div className="text-xs text-neutral-400">Alinhamento curricular</div>
+            </div>
+            <div>
+              <div className="text-wine-400 font-bold text-lg">Pronto para Uso</div>
+              <div className="text-xs text-neutral-400">PDFs em alta resolução</div>
+            </div>
           </div>
         </div>
       </section>
