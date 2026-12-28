@@ -109,7 +109,7 @@ export const produtos = {
         'Alinhamento com as habilidades essenciais da BNCC',
         'Foco na construção das bases do raciocínio matemático'
       ],
-      linkCompra: undefined, // Preparado sem link inventado conforme regra 58
+      linkCompra: 'https://pay.cakto.com.br/okspkch_1568198',
       ativo: true
     },
     {
